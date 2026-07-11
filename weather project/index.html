@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Worldwide Forecasts</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather App</h1>
+            <button id="themeToggle"><i class="fas fa-moon"></i></button>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <button id="currentLocationBtn"><i class="fas fa-location-arrow"></i> Current Location</button>
+            <button id="unitsToggle">C | F</button>
+            <button id="clearHistory">Clear History</button>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            <i class="fas fa-spinner fa-spin"></i>
+            Loading weather...
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- Current Weather -->
+        <section id="currentWeather" class="weather-card hidden">
+            <h2 id="currentCity"></h2>
+            <img id="currentIcon" src="" alt="Weather icon">
+            <p id="currentDesc"></p>
+            <p id="currentTemp"></p>
+            <div class="details">
+                <p><i class="fas fa-tint"></i> <span id="currentHumidity"></span></p>
+                <p><i class="fas fa-wind"></i> <span id="currentWind"></span></p>
+            </div>
+        </section>
+
+        <!-- 5-Day Forecast -->
+        <section id="forecastSection" class="forecast hidden">
+            <h2><i class="fas fa-calendar-day"></i> 5-Day Forecast</h2>
+            <div id="forecastList" class="forecast-grid"></div>
+        </section>
+
+        <!-- Hourly Forecast -->
+        <section id="hourlySection" class="hourly hidden">
+            <h2><i class="fas fa-clock"></i> Hourly Forecast <button id="toggleHourly"><i class="fas fa-chevron-down"></i></button></h2>
+            <div id="hourlyList" class="hourly-list"></div>
+        </section>
+
+        <!-- Search History -->
+        <section id="historySection">
+            <h2><i class="fas fa-history"></i> Recent Searches</h2>
+            <ul id="historyList"></ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
